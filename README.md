@@ -16,6 +16,14 @@ Create a `.env` file in the repo root:
 ```
 OPENAI_API_KEY=sk-...
 ```
+Download the three datasets and place them in `data/raw/`
+
+| Dataset | Source | put these files at|
+|---|---|---|
+| R52 | [Kaggle: Reuters-21578](https://www.kaggle.com/datasets/thedevastator/uncovering-financial-insights-with-the-reuters-2) | `data/raw/r52/ModApte_train.csv`, `data/raw/r52/ModApte_test.csv` |
+| WebKB | [CMU WebKB](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/theo-20/www/data/) (`webkb-data.gtar.gz`) | `data/raw/webkb/webkb/<class>/<university>/<page>` |
+| Emotions | [Kaggle: Emotions dataset for NLP](https://www.kaggle.com/datasets/praveengovi/emotions-dataset-for-nlp) | `data/raw/emotions/train.txt`, `val.txt`, `test.txt` |
+
 
 Unzip `data.zip` into the repo root so the raw data sits in `data/raw/{r52,webkb,emotions}`.
 
