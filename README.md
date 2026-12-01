@@ -25,8 +25,6 @@ Download the three datasets and place them in `data/raw/`
 | Emotions | [Kaggle: Emotions dataset for NLP](https://www.kaggle.com/datasets/praveengovi/emotions-dataset-for-nlp) | `data/raw/emotions/train.txt`, `val.txt`, `test.txt` |
 
 
-Unzip `data.zip` into the repo root so the raw data sits in `data/raw/{r52,webkb,emotions}`.
-
 ## 1. Build the tasks
 
 ```bash
