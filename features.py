@@ -5,7 +5,8 @@ from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 
 
 class Encoder:
-    def __init__(self, texts, model="all-MiniLM-L6-v2"):
+    def __init__(self, texts, model="all-MiniLM-L6-v2", emb=None):
+        """emb: precomputed embeddings of `texts` (run.py caches them per task)."""
         try:
             from sentence_transformers import SentenceTransformer
             self.st = SentenceTransformer(model)
@@ -15,7 +16,8 @@ class Encoder:
             self.tfidf = TfidfVectorizer(sublinear_tf=True, min_df=2, stop_words="english").fit(texts)
             n_dim = min(256, len(self.tfidf.vocabulary_) - 1)
             self.svd = TruncatedSVD(n_dim, random_state=0).fit(self.tfidf.transform(texts))
-        self.emb = self.encode(texts)
+        self.name = model if self.st else "tfidf-lsa"
+        self.emb = emb if emb is not None else self.encode(texts)
     def encode(self, texts):
         if self.st:
             return self.st.encode(texts, batch_size=64, normalize_embeddings=True)
