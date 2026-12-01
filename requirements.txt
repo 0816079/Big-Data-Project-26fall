@@ -6,4 +6,5 @@ matplotlib
 tabulate
 sentence-transformers  
 torch                  
-transformers           
+transformers
+cleanlab               # optional: Part 5 falls back to a numpy implementation
